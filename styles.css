@@ -1,15 +1,15 @@
 /* Ratul Debnath, portfolio. Plain CSS, no build step, no external requests. */
 
 :root {
-  --bg: #fbfaf7;
-  --bg-tint: #f2f0ea;
+  --bg: #fcfbf8;
+  --bg-tint: #f3f1eb;
   --surface: #ffffff;
-  --text: #1c2326;
-  --muted: #55626a;
-  --line: #dcd8ce;
-  --accent: #0f5f5a;
-  --accent-strong: #0a4743;
-  --accent-soft: #dcecea;
+  --text: #1a1f2b;
+  --muted: #545b6a;
+  --line: #dbd7cc;
+  --accent: #1f3a5f;
+  --accent-strong: #13263f;
+  --accent-soft: #e3e8f1;
   --on-accent: #ffffff;
   --radius: 12px;
   --wrap: 1080px;
@@ -19,16 +19,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111618;
-    --bg-tint: #161d20;
-    --surface: #1b2326;
-    --text: #e7ecec;
-    --muted: #a3b0b3;
-    --line: #2c383c;
-    --accent: #6cc7bd;
-    --accent-strong: #8fd8cf;
-    --accent-soft: #1d3432;
-    --on-accent: #0c1b1a;
+    --bg: #10141b;
+    --bg-tint: #151a23;
+    --surface: #1a202b;
+    --text: #e8eaf0;
+    --muted: #a4acbb;
+    --line: #2b3342;
+    --accent: #9db8e3;
+    --accent-strong: #c0d2f0;
+    --accent-soft: #212c40;
+    --on-accent: #0e1726;
   }
 }
 
