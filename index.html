@@ -18,15 +18,17 @@
 
   <div class="page">
     <aside class="sidebar">
-      <img class="portrait" src="assets/ratul-debnath.jpg" width="560" height="560" alt="Portrait of Ratul Debnath">
-      <div class="identity">
-        <h1>Ratul Debnath</h1>
-        <p class="role">GIS and remote sensing for natural gas pipeline integrity management</p>
-        <p class="place">The Woodlands, Texas</p>
-        <ul class="links">
-          <li><a href="https://github.com/Ratul5400">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/ratuldebnath/">LinkedIn</a></li>
-        </ul>
+      <div class="sidebar-top">
+        <img class="portrait" src="assets/ratul-debnath.jpg" width="560" height="560" alt="Portrait of Ratul Debnath">
+        <div class="identity">
+          <h1>Ratul Debnath</h1>
+          <p class="role">GIS and remote sensing for natural gas pipeline integrity management</p>
+          <p class="place">The Woodlands, Texas</p>
+          <ul class="links">
+            <li><a href="https://github.com/Ratul5400">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/ratuldebnath/">LinkedIn</a></li>
+          </ul>
+        </div>
       </div>
       <nav aria-label="Sections">
         <a href="#about">About</a>
@@ -41,7 +43,7 @@
     <main id="main">
       <section id="about">
         <h2>About</h2>
-        <p>
+        <p class="lead">
           I work on GIS-based risk-modeling methods for natural gas distribution and
           transmission pipelines. The methods bring geohazard information, namely flood
           exposure, terrain instability and soil corrosivity, onto pipeline segments, so that
@@ -82,7 +84,7 @@
         </p>
 
         <figure>
-          <div class="flow" role="img" aria-label="LiDAR terrain, satellite flood and soil survey layers feed dynamic segmentation, which feeds the operator's risk model, whose ranking is then validated against leak history.">
+          <div class="flow" role="img" aria-label="Hazard layers from LiDAR terrain, satellite flood mapping and the soil survey feed dynamic segmentation, which feeds the operator's risk model, whose ranking is then validated against leak history.">
             <div class="flow-col" aria-hidden="true">
               <span class="node">LiDAR terrain</span>
               <span class="node">Satellite flood</span>
@@ -91,11 +93,11 @@
             <span class="arrow" aria-hidden="true"></span>
             <span class="node" aria-hidden="true">Dynamic segmentation</span>
             <span class="arrow" aria-hidden="true"></span>
-            <span class="node dashed" aria-hidden="true">Operator's risk model</span>
+            <span class="node dashed" aria-hidden="true">Risk model</span>
             <span class="arrow" aria-hidden="true"></span>
-            <span class="node" aria-hidden="true">Validation against leak history</span>
+            <span class="node" aria-hidden="true">Validation</span>
           </div>
-          <figcaption><strong>Figure 1.</strong> How the tools fit together. The risk model itself is the operator's own and is shown dashed.</figcaption>
+          <figcaption><strong>Figure 1.</strong> How the tools fit together. Three hazard layers are brought onto the pipeline centerline by dynamic segmentation and scored by the operator's own risk model (dashed); the resulting ranking is then validated against leak history.</figcaption>
         </figure>
 
         <dl class="software">
@@ -232,5 +234,25 @@
       </footer>
     </main>
   </div>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll(".sidebar nav a"));
+      if (!("IntersectionObserver" in window) || !links.length) return;
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (a) { a.removeAttribute("aria-current"); });
+          byId[entry.target.id].setAttribute("aria-current", "true");
+        });
+      }, { rootMargin: "-15% 0px -70% 0px" });
+      Object.keys(byId).forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section) observer.observe(section);
+      });
+    })();
+  </script>
 </body>
 </html>
