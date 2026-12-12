@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratul Debnath | GIS for gas pipeline integrity</title>
+  <meta name="description" content="Ratul Debnath works on GIS-based risk-modeling methods for natural gas distribution and transmission pipeline integrity management, using LiDAR and satellite remote sensing.">
+  <meta property="og:title" content="Ratul Debnath | GIS for gas pipeline integrity">
+  <meta property="og:description" content="GIS-based risk-modeling methods for natural gas pipeline integrity management, using LiDAR and satellite remote sensing.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ratul-debnath.jpg">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">Ratul Debnath</a>
+      <nav aria-label="Sections">
+        <a href="#focus">Focus</a>
+        <a href="#tools">Tools</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <svg class="contours" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <ellipse cx="930" cy="250" rx="70" ry="42" transform="rotate(-14 930 250)"/>
+          <ellipse cx="925" cy="252" rx="130" ry="80" transform="rotate(-12 925 252)"/>
+          <ellipse cx="918" cy="256" rx="200" ry="124" transform="rotate(-10 918 256)"/>
+          <ellipse cx="908" cy="262" rx="280" ry="176" transform="rotate(-8 908 262)"/>
+          <ellipse cx="895" cy="270" rx="370" ry="236" transform="rotate(-6 895 270)"/>
+          <ellipse cx="880" cy="280" rx="470" ry="304" transform="rotate(-5 880 280)"/>
+          <ellipse cx="862" cy="292" rx="580" ry="380" transform="rotate(-4 862 292)"/>
+          <ellipse cx="842" cy="306" rx="700" ry="464" transform="rotate(-3 842 306)"/>
+          <ellipse cx="820" cy="322" rx="830" ry="556" transform="rotate(-2 820 322)"/>
+        </g>
+      </svg>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">GIS &middot; Remote sensing &middot; Pipeline integrity</p>
+          <h1>Finding the pipe that needs attention first.</h1>
+          <p class="lede">
+            I am Ratul Debnath. I work on GIS-based risk-modeling methods for natural gas
+            distribution and transmission pipelines: bringing flood, terrain and soil hazards
+            onto pipeline segments so that integrity programs can identify and prioritize
+            their highest-risk pipe.
+          </p>
+          <p class="actions">
+            <a class="button primary" href="#tools">See the tools</a>
+            <a class="button" href="#publications">Read the papers</a>
+          </p>
+          <p class="meta">The Woodlands, Texas</p>
+        </div>
+        <img class="portrait" src="assets/ratul-debnath.jpg" width="560" height="560" alt="Portrait of Ratul Debnath">
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="wrap">
+        <h2>Focus</h2>
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              Operators of gas pipelines in the United States must run integrity management
+              programs under 49 CFR Part 192: Subpart O for transmission lines and Subpart P
+              for distribution systems. Both depend on a risk model, a method for deciding
+              which segments of a network to inspect, repair or replace first.
+            </p>
+            <p>
+              My work is on the geospatial side of that model. Pipeline asset and inspection
+              records describe the pipe. LiDAR and satellite remote sensing describe the ground
+              it runs through. I work on methods that combine the two, and on checks that test
+              whether a risk ranking is internally consistent and whether it holds up against
+              leak history.
+            </p>
+          </div>
+          <ul class="hazards">
+            <li>
+              <h3>Flood exposure</h3>
+              <p>Where water was after an event, mapped from optical and radar satellite imagery, and how much of a route it reached.</p>
+            </li>
+            <li>
+              <h3>Terrain instability</h3>
+              <p>Slope, curvature, flow accumulation and ground change between surveys, from LiDAR elevation models.</p>
+            </li>
+            <li>
+              <h3>Soil corrosivity</h3>
+              <p>Corrosion ratings of the soils a route crosses, from the USDA NRCS soil survey.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="tinted">
+      <div class="wrap">
+        <h2>Tools</h2>
+        <p class="section-intro">
+          Five public repositories that fit together as one workflow. Three produce hazard
+          layers, one brings every layer onto the pipeline centerline, and one tests the
+          resulting risk ranking against leak history.
+        </p>
+
+        <div class="flow" role="img" aria-label="Workflow: LiDAR terrain, satellite flood and soil survey layers feed dynamic segmentation, which feeds the operator's risk model, whose ranking is then validated against leak history.">
+          <div class="flow-col" aria-hidden="true">
+            <span class="node small">LiDAR terrain</span>
+            <span class="node small">Satellite flood</span>
+            <span class="node small">Soil survey</span>
+          </div>
+          <span class="arrow" aria-hidden="true"></span>
+          <span class="node" aria-hidden="true">Dynamic segmentation<small>every layer on the centerline</small></span>
+          <span class="arrow" aria-hidden="true"></span>
+          <span class="node outline" aria-hidden="true">Risk model<small>the operator's own</small></span>
+          <span class="arrow" aria-hidden="true"></span>
+          <span class="node" aria-hidden="true">Validation<small>against leak history</small></span>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3><a href="https://github.com/Ratul5400/pipeline-dynamic-segmentation">pipeline-dynamic-segmentation</a></h3>
+            <p>Overlays flood, terrain, soil and asset layers onto a pipeline centerline as homogeneous segments. Overlaps are never resolved silently, gaps are never read as "no hazard", and summaries are weighted by length.</p>
+            <p class="tags"><span>Linear referencing</span><span>Python</span></p>
+          </article>
+          <article class="card">
+            <h3><a href="https://github.com/Ratul5400/lidar-terrain-instability">lidar-terrain-instability</a></h3>
+            <p>Screens pipeline corridors for unstable ground: slope, curvature, flow accumulation, an infinite-slope factor of safety, and detectable ground change between two LiDAR surveys, reported by distance along the pipe.</p>
+            <p class="tags"><span>LiDAR</span><span>Terrain analysis</span><span>Python</span></p>
+          </article>
+          <article class="card">
+            <h3><a href="https://github.com/Ratul5400/soil-corrosivity-ssurgo">soil-corrosivity-ssurgo</a></h3>
+            <p>Reports USDA soil-survey corrosion ratings along a route, keeping both the dominant and the worst rating of each soil map unit, and labelling unmapped and unrated ground as such.</p>
+            <p class="tags"><span>SSURGO</span><span>Corrosion</span><span>Python</span></p>
+          </article>
+          <article class="card">
+            <h3><a href="https://github.com/Ratul5400/satellite-flood-exposure">satellite-flood-exposure</a></h3>
+            <p>Maps flood extent from before-and-after satellite imagery, estimates depth with an elevation model, and measures the flooded length of a route. Ground hidden by cloud is reported as not observed, never as dry.</p>
+            <p class="tags"><span>Sentinel-2</span><span>SAR</span><span>Python</span></p>
+          </article>
+          <article class="card">
+            <h3><a href="https://github.com/Ratul5400/pipeline-risk-validation">pipeline-risk-validation</a></h3>
+            <p>Tests a risk ranking against leak history: how much of the later leak record falls on the highest-ranked mileage, and whether one model beats another by more than chance.</p>
+            <p class="tags"><span>Model validation</span><span>Bootstrap</span><span>Python</span></p>
+          </article>
+        </div>
+
+        <p class="status">
+          <strong>Status.</strong> All five are at version 0.1.0. Their examples run on synthetic
+          data, and each README lists what has not yet been validated on real pipelines.
+        </p>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="wrap">
+        <h2>Publications</h2>
+        <ol class="pubs">
+          <li>
+            <span class="year">2026</span>
+            <div>
+              <a href="https://doi.org/10.63125/yqsa2m21">Independent Technical Evaluation and Modernization of a Transmission Integrity Management Risk Model: An Anonymized TIMP Risk-Assessment Case Study</a>
+              <p><em>American Journal of Data Science and Analytics</em>, 7(6), 507&ndash;544.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2026</span>
+            <div>
+              <a href="https://doi.org/10.63125/6z18x885">A GIS-Based Geospatial Risk Modeling Framework for Natural Gas Distribution Pipeline Infrastructure Integrity and Resilience</a>
+              <p><em>Journal of Sustainable Development and Policy</em>, 5(1), 1&ndash;33.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2026</span>
+            <div>
+              <a href="https://doi.org/10.63125/6mc3v739">Deep Learning-Enabled LiDAR and Multispectral Signature Fusion for Flood Hazard Mapping and Land-Surface Vulnerability Prediction</a>
+              <p><em>American Journal of Advanced Technology and Engineering Solutions</em>, 228&ndash;266.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2025</span>
+            <div>
+              <a href="https://doi.org/10.63125/c2vtn214">UAV-Based Hyperspectral and Thermal Signature Analytics for Early Detection of Soil Moisture Stress, Erosion Hotspots, and Flood Susceptibility</a>
+              <p><em>ASRC Procedia: Global Perspectives in Science and Scholarship</em>, 1603&ndash;1635.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2023</span>
+            <div>
+              <a href="https://doi.org/10.63125/4y740y95">AI-Driven Change Detection Using SAR, LiDAR, and Sentinel-2 Data for Landslide Monitoring and Disaster Early Warning Systems</a>
+              <p>With A. Dhanekula. <em>International Journal of Scientific Interdisciplinary Research</em>, 153&ndash;188.</p>
+            </div>
+          </li>
+          <li>
+            <span class="year">2022</span>
+            <div>
+              <a href="https://doi.org/10.63125/1sdhwn89">Remote Sensing Based Integrity Assessment of Infrastructure Corridors Using Spectral Anomaly Detection and Material Degradation Signatures</a>
+              <p>With S. Sarker. <em>American Journal of Interdisciplinary Studies</em>, 332&ndash;364.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="experience" class="tinted">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <div class="two-col wide-left">
+          <ol class="timeline">
+            <li>
+              <p class="when">June 2025 to present</p>
+              <h3>Centric Infrastructure Group</h3>
+              <p class="where">Pipeline integrity GIS &middot; The Woodlands, Texas</p>
+              <p>Maintain and validate geospatial data for natural gas pipeline and service-line assets, and support the Distribution Integrity Management Program risk model: risk parameters, inspection records and integrity attributes.</p>
+            </li>
+            <li>
+              <p class="when">September 2023 to May 2025</p>
+              <h3>Sam Houston State University</h3>
+              <p class="where">Graduate GIS Assistant &middot; Huntsville, Texas</p>
+              <p>Teaching assistant for Introduction to GIS, Computer Cartography and Remote Sensing in the Department of Environmental and Geosciences.</p>
+            </li>
+            <li>
+              <p class="when">September 2021 to December 2022</p>
+              <h3>National Disaster Preparedness Training Center</h3>
+              <p class="where">GIS Research Assistant &middot; Honolulu, Hawaii</p>
+              <p>Field data collection, geocoding and spatial analysis for disaster preparedness research.</p>
+            </li>
+            <li>
+              <p class="when">August 2019 to August 2021</p>
+              <h3>Alabama A&amp;M University</h3>
+              <p class="where">Graduate GIS Assistant &middot; Normal, Alabama</p>
+              <p>GIS-based spatial research for urban planning and transportation analysis.</p>
+            </li>
+            <li>
+              <p class="when">March 2017 to January 2019</p>
+              <h3>Professional Associates Ltd.</h3>
+              <p class="where">GIS &amp; Planning Coordinator &middot; Dhaka, Bangladesh</p>
+              <p>Spatial analysis, GPS surveys and mapping for urban development and infrastructure projects.</p>
+            </li>
+          </ol>
+
+          <div class="side">
+            <h3>Education</h3>
+            <ul class="plain">
+              <li><strong>M.S., Geographic Information Systems</strong><br>Sam Houston State University, 2025</li>
+              <li><strong>Master of Urban and Regional Planning</strong><br>Alabama A&amp;M University, 2021</li>
+              <li><strong>Bachelor of Urban and Regional Planning</strong><br>Khulna University of Engineering &amp; Technology, 2016</li>
+            </ul>
+
+            <h3>Certification</h3>
+            <ul class="plain">
+              <li>FAA Remote Pilot Certificate</li>
+            </ul>
+
+            <h3>Working tools</h3>
+            <p class="tags">
+              <span>ArcGIS Pro</span><span>ArcGIS Online</span><span>Experience Builder</span>
+              <span>Survey123</span><span>Field Maps</span><span>ERDAS IMAGINE</span>
+              <span>Python</span><span>Arcade</span><span>LiDAR processing</span>
+              <span>Remote sensing</span><span>Spatial analysis</span><span>Geodatabase design</span>
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub">Graduate projects at Sam Houston State University</h3>
+        <ul class="projects">
+          <li><strong>Flood risk assessment, Conroe, Texas.</strong> LiDAR-derived elevation and 3D building footprints overlaid with FEMA floodplain and hydrological data to identify exposed structures.</li>
+          <li><strong>Oil and gas environmental impact zones, Texas.</strong> Zonal statistics and weighted overlays of hydrography, land cover, population and well data.</li>
+          <li><strong>Nitrogen prediction in switchgrass from UAV imagery.</strong> A convolutional neural network trained on red-edge and near-infrared reflectance.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <h2>Contact</h2>
+        <p>The quickest way to reach me is through LinkedIn. Questions and issues about a tool are welcome on its GitHub repository.</p>
+        <p class="actions">
+          <a class="button primary" href="https://www.linkedin.com/in/ratuldebnath/">LinkedIn</a>
+          <a class="button" href="https://github.com/Ratul5400">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Ratul Debnath. Updated December 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
